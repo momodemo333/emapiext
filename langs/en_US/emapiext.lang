@@ -1,0 +1,24 @@
+# emapiext - en_US
+Module491418Name = emAPI Extended
+Module491418Desc = Extended REST API: time spent, documents, leave, and fixes of core endpoints
+EmapiextSetup = emAPI Extended setup
+EmapiextEndpoints = Endpoints
+EmapiextSetupIntro = Each endpoint is exposed only when this Dolibarr (%s) needs it. An endpoint that is not exposed answers 501 with the core endpoint to use instead.
+EmapiextSetupHelp = Automatic follows the rule of the module. "Always active" exposes the endpoint even if the core has it; "Always inactive" makes it answer 501. No other setting exists.
+EmapiextApiModuleDisabled = The REST API module of Dolibarr is disabled: no endpoint can answer.
+EmapiextColKey = Endpoint
+EmapiextColUrl = Method and URL
+EmapiextColReason = Reason
+EmapiextColCore = Core equivalent
+EmapiextColMode = Exposure
+EmapiextActive = Active
+EmapiextInactive = Inactive
+EmapiextAlwaysOn = Always active
+EmapiextKind_addition = Addition
+EmapiextKind_backport = Backport
+EmapiextKind_fix = Fix
+EmapiextMode_auto = Automatic
+EmapiextMode_on = Always active
+EmapiextMode_off = Always inactive
+EmapiextAboutText = emAPI Extended adds to the Dolibarr REST API the endpoints that are missing or broken in the core, for Dolibarr 18 to 25. All of them are under /emapiext/ and apply the permissions of the matching Dolibarr screens. Nothing in the core is modified.
+EmapiextAboutExplorer = The endpoints are documented in the <a href="%s">API explorer</a>, section emapiext.

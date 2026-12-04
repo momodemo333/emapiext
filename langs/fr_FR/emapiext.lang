@@ -1,0 +1,24 @@
+# emapiext - fr_FR
+Module491418Name = emAPI Extended
+Module491418Desc = API REST étendue : temps passés, documents, congés et correctifs d'endpoints du cœur
+EmapiextSetup = Configuration d'emAPI Extended
+EmapiextEndpoints = Endpoints
+EmapiextSetupIntro = Chaque endpoint n'est exposé que si ce Dolibarr (%s) en a besoin. Un endpoint non exposé répond 501 en indiquant l'endpoint du cœur à utiliser.
+EmapiextSetupHelp = « Automatique » suit la règle du module. « Toujours actif » expose l'endpoint même si le cœur le fournit ; « Toujours inactif » le fait répondre 501. Il n'existe aucun autre réglage.
+EmapiextApiModuleDisabled = Le module API REST de Dolibarr est désactivé : aucun endpoint ne peut répondre.
+EmapiextColKey = Endpoint
+EmapiextColUrl = Méthode et URL
+EmapiextColReason = Raison
+EmapiextColCore = Équivalent du cœur
+EmapiextColMode = Exposition
+EmapiextActive = Actif
+EmapiextInactive = Inactif
+EmapiextAlwaysOn = Toujours actif
+EmapiextKind_addition = Ajout
+EmapiextKind_backport = Rétroportage
+EmapiextKind_fix = Correctif
+EmapiextMode_auto = Automatique
+EmapiextMode_on = Toujours actif
+EmapiextMode_off = Toujours inactif
+EmapiextAboutText = emAPI Extended ajoute à l'API REST de Dolibarr les endpoints qui manquent ou qui sont cassés dans le cœur, pour Dolibarr 18 à 25. Tous sont sous /emapiext/ et appliquent les droits des écrans Dolibarr correspondants. Rien n'est modifié dans le cœur.
+EmapiextAboutExplorer = Les endpoints sont documentés dans l'<a href="%s">explorateur de l'API</a>, section emapiext.
