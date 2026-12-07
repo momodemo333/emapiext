@@ -65,3 +65,17 @@ build-release: clean
 
 clean:
 	@rm -rf ./build
+
+# GitHub release of the zip built by build-release (free module: GitHub is its
+# download channel). Checks tag, zip and notes, then publishes; see
+# dolibarr-release-tooling/github-release.sh. Typical: make release && git push
+# origin HEAD v$(VERSION) && make github-release
+GITHUB_RELEASE_NAME := emAPI Extended
+RELEASE_TOOLING ?= $(HOME)/project/dolibarr/scripts
+.PHONY: github-release github-release-dry
+github-release:
+	@test -x "$(RELEASE_TOOLING)/github-release.sh" || { echo "github-release.sh not found in $(RELEASE_TOOLING) (set RELEASE_TOOLING)"; exit 1; }
+	@"$(RELEASE_TOOLING)/github-release.sh"
+github-release-dry:
+	@test -x "$(RELEASE_TOOLING)/github-release.sh" || { echo "github-release.sh not found in $(RELEASE_TOOLING) (set RELEASE_TOOLING)"; exit 1; }
+	@"$(RELEASE_TOOLING)/github-release.sh" --dry-run
