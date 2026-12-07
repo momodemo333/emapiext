@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — 2026-12-07
+
+### Security
+- **Linking time spent to an invoice now needs the right to write invoices.** `setinvoiced` (one line or a batch) required `projet/creer` and `facture/lire` only: a user who could merely read invoices could mark time as invoiced. It now also requires `facture/creer`. `setnotinvoiced` requires `facture/creer` as soon as a line is actually linked; on a line that is not linked it still answers 200 without that right, since nothing changes.
+- `GET /emapiext/status` returns `php_version` to administrators only. Other users still get the module version, the Dolibarr version and the list of endpoints.
+
+### Behaviour change to know before upgrading
+An API user who links or unlinks time spent must hold `facture/creer` (create/modify customer invoices). Without it the calls answer 403 `Missing permission facture/creer`.
+
 ## 1.0.1 — 2026-12-07
 
 - A disabled emapiext no longer answers: every route, `GET /emapiext/status` included, now returns 501 `Module emapiext is disabled` while the module is off. The core loads the API file of a module from the URL without checking that the module is enabled, so until now the endpoints kept working after the module was disabled, as long as its files were present.

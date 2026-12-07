@@ -56,7 +56,7 @@ class Emapiext extends DolibarrApi
 	/**
 	 * State of the module: versions and, for each endpoint, whether it is exposed on this Dolibarr and why.
 	 *
-	 * @return array Module version, Dolibarr version, PHP version and the list of endpoints
+	 * @return array Module version, Dolibarr version, PHP version (administrators only) and the list of endpoints
 	 *
 	 * @url GET status
 	 */
@@ -65,13 +65,18 @@ class Emapiext extends DolibarrApi
 		self::assertModuleEnabled();
 		$registry = $this->registry();
 
-		return array(
+		$status = array(
 			'module' => 'emapiext',
 			'version' => EmapiextRegistry::MODULE_VERSION,
 			'dolibarr_version' => $registry->getVersion(),
-			'php_version' => PHP_VERSION,
-			'endpoints' => $registry->all(),
 		);
+		// The exact PHP version is for administrators only, as the core does for its setup data.
+		if (!empty(DolibarrApiAccess::$user->admin)) {
+			$status['php_version'] = PHP_VERSION;
+		}
+		$status['endpoints'] = $registry->all();
+
+		return $status;
 	}
 
 	/**
@@ -186,7 +191,7 @@ class Emapiext extends DolibarrApi
 	{
 		$data = self::body($request_data);
 
-		return $this->run('timespent.setinvoiced', array(array('projet', 'creer'), array('facture', 'lire')), function () use ($id, $data) {
+		return $this->run('timespent.setinvoiced', array(array('projet', 'creer'), array('facture', 'lire'), array('facture', 'creer')), function () use ($id, $data) {
 			return $this->timespent()->setInvoiced($id, $data);
 		}, 'projet');
 	}
@@ -224,7 +229,7 @@ class Emapiext extends DolibarrApi
 	{
 		$data = self::body($request_data);
 
-		return $this->run('timespent.setinvoiced.batch', array(array('projet', 'creer'), array('facture', 'lire')), function () use ($data) {
+		return $this->run('timespent.setinvoiced.batch', array(array('projet', 'creer'), array('facture', 'lire'), array('facture', 'creer')), function () use ($data) {
 			return $this->timespent()->setInvoicedBatch($data);
 		}, 'projet');
 	}

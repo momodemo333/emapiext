@@ -38,10 +38,10 @@ All routes are under `/api/index.php/emapiext/` and authenticate like the core A
 | `timespent.get` | `GET /timespent/{id}` | addition | `projet/lire` |
 | `timespent.create` | `POST /timespent` | addition | `projet/creer` |
 | `timespent.update` | `PUT /timespent/{id}` | addition | `projet/creer` |
-| `timespent.setinvoiced` | `POST /timespent/{id}/setinvoiced` | addition | `projet/creer` + `facture/lire` |
-| `timespent.setnotinvoiced` | `POST /timespent/{id}/setnotinvoiced` | addition | `projet/creer` |
-| `timespent.setinvoiced.batch` | `POST /timespent/setinvoiced` | addition | `projet/creer` + `facture/lire` |
-| `timespent.setnotinvoiced.batch` | `POST /timespent/setnotinvoiced` | addition | `projet/creer` |
+| `timespent.setinvoiced` | `POST /timespent/{id}/setinvoiced` | addition | `projet/creer` + `facture/lire` + `facture/creer` |
+| `timespent.setnotinvoiced` | `POST /timespent/{id}/setnotinvoiced` | addition | `projet/creer`, and `facture/creer` when the line is linked |
+| `timespent.setinvoiced.batch` | `POST /timespent/setinvoiced` | addition | `projet/creer` + `facture/lire` + `facture/creer` |
+| `timespent.setnotinvoiced.batch` | `POST /timespent/setnotinvoiced` | addition | `projet/creer`, and `facture/creer` when a line is linked |
 | `documents.build` | `POST /documents/build` | addition | write permission of the element (table below) |
 | `documents.attach` | `POST /documents/attach` | addition | write permission of the element (table below) |
 | `holidays.types` | `GET /holidays/types` | addition | `holiday/read` |

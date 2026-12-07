@@ -263,6 +263,7 @@ if (!$socA || !$socB || !$users) {
 $KL = $users['limited']['key'];   // read rights only
 $KE = $users['external']['key'];  // external user of third party A, read + write rights
 $KS = $users['sub']['key'];       // no right at all, subordinate of "limited"
+$KT = $users['timekeeper']['key']; // project write, invoice read only
 
 $srv = 0;
 if ($has('SERVICE') || $has('PRODUCT')) {
@@ -328,7 +329,9 @@ if (expect(200, $res, 'GET status')) {
 	$st = $res[1];
 	ok($st['module'] === 'emapiext' && $st['version'] === EmapiextRegistry::MODULE_VERSION, 'status: module and version');
 	ok($st['dolibarr_version'] === EmapiextRegistry::normalizeVersion($VERSION), 'status: Dolibarr version without suffix', $st['dolibarr_version']);
-	ok($st['php_version'] === $prep['php'], 'status: PHP version');
+	ok($st['php_version'] === $prep['php'], 'status: PHP version for an administrator');
+	$stl = api('GET', '/emapiext/status', $KL);
+	ok($stl[0] === 200 && !array_key_exists('php_version', $stl[1]) && count($stl[1]['endpoints']) === 15, 'status: no PHP version for a user who is not administrator', json_encode(array_keys((array) $stl[1])));
 	ok(count($st['endpoints']) === 15, 'status: 15 endpoints', (string) count($st['endpoints']));
 	$matrix = array();
 	foreach ($st['endpoints'] as $e) {
@@ -508,10 +511,23 @@ if (!$has('PROJET')) {
 		$res = api('POST', '/emapiext/timespent/'.$lines['z'].'/setinvoiced', $K, array('invoice_id' => $invD[0], 'invoice_line_id' => $invD[1]));
 		ok($res[0] === 200 && $res[1]['invoice_line_id'] === $invD[1], 'setinvoiced: same invoice, line id updated', msg($res));
 
+		// Changing the invoicing state needs the right to write invoices, not only to read them.
+		expect(403, api('POST', '/emapiext/timespent/'.$lines['a'].'/setnotinvoiced', $KT), 'invoice read only: setnotinvoiced on a linked line');
+		expect(403, api('POST', '/emapiext/timespent/setnotinvoiced', $KT, array('ids' => array($lines['a']))), 'invoice read only: batch setnotinvoiced on a linked line');
+		$g = api('GET', '/emapiext/timespent/'.$lines['a'], $K);
+		ok($g[1]['invoice_id'] === $invD[0], 'invoice read only: the line is still linked');
+
 		$res = api('POST', '/emapiext/timespent/'.$lines['a'].'/setnotinvoiced', $K);
 		ok($res[0] === 200 && $res[1]['invoice_id'] === null && $res[1]['invoice_line_id'] === null, 'setnotinvoiced', msg($res));
 		$res = api('POST', '/emapiext/timespent/'.$lines['a'].'/setnotinvoiced', $K);
 		ok($res[0] === 200 && $res[1]['invoice_id'] === null, 'setnotinvoiced twice', msg($res));
+
+		expect(403, api('POST', '/emapiext/timespent/'.$lines['a'].'/setinvoiced', $KT, array('invoice_id' => $invD[0])), 'invoice read only: setinvoiced');
+		expect(403, api('POST', '/emapiext/timespent/setinvoiced', $KT, array('ids' => array($lines['a']), 'invoice_id' => $invD[0])), 'invoice read only: batch setinvoiced');
+		$res = api('POST', '/emapiext/timespent/'.$lines['a'].'/setnotinvoiced', $KT);
+		ok($res[0] === 200 && $res[1]['invoice_id'] === null, 'invoice read only: setnotinvoiced on a line that is not linked changes nothing (200)', msg($res));
+		$g = api('GET', '/emapiext/timespent/'.$lines['a'], $K);
+		ok($g[1]['invoice_id'] === null, 'invoice read only: nothing was linked');
 		$g = api('GET', '/emapiext/timespent/'.$lines['a'], $K);
 		ok($g[1]['invoice_id'] === null && $g[1]['note'] === $P.' date only' && $g[1]['duration'] === 3600 && $g[1]['datehour'] === '2026-11-04 12:00:00', 'setnotinvoiced: read back, the other fields are intact', json_encode($g[1]));
 		expect(404, api('POST', '/emapiext/timespent/99999999/setnotinvoiced', $K), 'setnotinvoiced: unknown line');

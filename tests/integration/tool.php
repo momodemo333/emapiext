@@ -316,7 +316,15 @@ if ($mode === 'users') {
 		array('ticket', 'read'), array('ticket', 'write'), array('ticket', 'delete'), array('holiday', 'read'), array('contrat', 'lire'), array('contrat', 'creer')) as $r) {
 		tool_grant($u, $r[0], $r[1], isset($r[2]) ? $r[2] : null);
 	}
-	echo json_encode(array('limited' => $limited, 'sub' => $sub, 'external' => $external)), "\n";
+	// Timekeeper: writes projects and time, only reads invoices.
+	$timekeeper = tool_user($PREFIX.'-timekeeper');
+	$u = new User($db);
+	$u->fetch($timekeeper['id']);
+	foreach (array(array('projet', 'lire'), array('projet', 'creer'), array('projet', 'all', 'lire'), array('projet', 'all', 'creer'), array('facture', 'lire'),
+		array('societe', 'lire'), array('societe', 'client', 'voir')) as $r) {
+		tool_grant($u, $r[0], $r[1], isset($r[2]) ? $r[2] : null);
+	}
+	echo json_encode(array('limited' => $limited, 'sub' => $sub, 'external' => $external, 'timekeeper' => $timekeeper)), "\n";
 	exit(0);
 }
 

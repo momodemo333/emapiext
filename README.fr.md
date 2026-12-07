@@ -38,10 +38,10 @@ Toutes les routes sont sous `/api/index.php/emapiext/` et s'authentifient comme 
 | `timespent.get` | `GET /timespent/{id}` | ajout | `projet/lire` |
 | `timespent.create` | `POST /timespent` | ajout | `projet/creer` |
 | `timespent.update` | `PUT /timespent/{id}` | ajout | `projet/creer` |
-| `timespent.setinvoiced` | `POST /timespent/{id}/setinvoiced` | ajout | `projet/creer` + `facture/lire` |
-| `timespent.setnotinvoiced` | `POST /timespent/{id}/setnotinvoiced` | ajout | `projet/creer` |
-| `timespent.setinvoiced.batch` | `POST /timespent/setinvoiced` | ajout | `projet/creer` + `facture/lire` |
-| `timespent.setnotinvoiced.batch` | `POST /timespent/setnotinvoiced` | ajout | `projet/creer` |
+| `timespent.setinvoiced` | `POST /timespent/{id}/setinvoiced` | ajout | `projet/creer` + `facture/lire` + `facture/creer` |
+| `timespent.setnotinvoiced` | `POST /timespent/{id}/setnotinvoiced` | ajout | `projet/creer`, et `facture/creer` si la ligne est liée |
+| `timespent.setinvoiced.batch` | `POST /timespent/setinvoiced` | ajout | `projet/creer` + `facture/lire` + `facture/creer` |
+| `timespent.setnotinvoiced.batch` | `POST /timespent/setnotinvoiced` | ajout | `projet/creer`, et `facture/creer` si une ligne est liée |
 | `documents.build` | `POST /documents/build` | ajout | permission d'écriture de l'élément (tableau plus bas) |
 | `documents.attach` | `POST /documents/attach` | ajout | permission d'écriture de l'élément (tableau plus bas) |
 | `holidays.types` | `GET /holidays/types` | ajout | `holiday/read` |

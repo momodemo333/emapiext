@@ -675,6 +675,10 @@ class EmapiextTimespent
 		if (empty($row->invoice_id) && empty($row->invoice_line_id)) {
 			return;
 		}
+		// Unlinking changes the invoicing state of the line: same right as linking.
+		if (!$this->user->hasRight('facture', 'creer')) {
+			$this->refuse(403, $key, 'Missing permission facture/creer');
+		}
 		$this->writeLink((int) $row->rowid, null, null);
 		dol_syslog('[EMAPIEXT] '.$key.' login='.$this->user->login.' id='.((int) $row->rowid).' was_invoice='.((int) $row->invoice_id), LOG_INFO);
 	}
