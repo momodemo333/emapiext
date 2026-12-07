@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-07
+
+- A disabled emapiext no longer answers: every route, `GET /emapiext/status` included, now returns 501 `Module emapiext is disabled` while the module is off. The core loads the API file of a module from the URL without checking that the module is enabled, so until now the endpoints kept working after the module was disabled, as long as its files were present.
+
 ## 1.0.0 — 2026-12-04
 
 First version, for Dolibarr 18.0 to 25.0 and PHP 7.4 or later.

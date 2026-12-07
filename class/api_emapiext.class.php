@@ -62,6 +62,7 @@ class Emapiext extends DolibarrApi
 	 */
 	public function getStatus()
 	{
+		self::assertModuleEnabled();
 		$registry = $this->registry();
 
 		return array(
@@ -385,6 +386,7 @@ class Emapiext extends DolibarrApi
 	 */
 	private function run($key, array $rights, $callback, $module = '')
 	{
+		self::assertModuleEnabled();
 		try {
 			$this->registry()->assertActive($key);
 			if ($module !== '' && !isModEnabled($module)) {
@@ -400,6 +402,21 @@ class Emapiext extends DolibarrApi
 			return call_user_func($callback);
 		} catch (EmapiextException $e) {
 			throw new RestException($e->getHttpCode(), $e->getMessage());
+		}
+	}
+
+	/**
+	 * The core loads this class from its file whatever the state of the module:
+	 * a disabled emapiext must not answer.
+	 *
+	 * @return void
+	 *
+	 * @throws RestException 501 when the module is disabled
+	 */
+	private static function assertModuleEnabled()
+	{
+		if (!isModEnabled('emapiext')) {
+			throw new RestException(501, 'Module emapiext is disabled');
 		}
 	}
 

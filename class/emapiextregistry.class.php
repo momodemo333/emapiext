@@ -38,7 +38,7 @@ if (!class_exists('EmapiextException')) {
  */
 class EmapiextRegistry
 {
-	const MODULE_VERSION = '1.0.0';
+	const MODULE_VERSION = '1.0.1';
 
 	const KIND_ADDITION = 'addition';
 	const KIND_BACKPORT = 'backport';

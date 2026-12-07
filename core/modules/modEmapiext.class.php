@@ -50,7 +50,7 @@ class modEmapiext extends DolibarrModules
 		$this->editor_name = 'E-dem SRL';
 		$this->editor_url = 'https://www.e-dem.com';
 
-		$this->version = '1.0.0';
+		$this->version = '1.0.1';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'fa-plug';
 
